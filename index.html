@@ -199,6 +199,24 @@
       .work-result p { color: rgba(255,255,255,.6); font-size: 13px; margin: 0; }
       .work-result strong { color: var(--mint); font: 700 13px 'Manrope'; white-space: nowrap; }
 
+      .demo-panel {
+        margin-top: 34px;
+        padding: 28px 30px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--white);
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 34px;
+        align-items: center;
+      }
+      .demo-copy { max-width: 690px; }
+      .demo-copy h3 { margin: 0 0 8px; font-size: 24px; letter-spacing: -.04em; }
+      .demo-copy p { margin: 0; color: var(--muted); }
+      .demo-notice { display: block; margin-top: 12px; color: var(--teal); font-size: 12px; font-weight: 600; }
+      .demo-action { min-width: 220px; min-height: 72px; display: flex; justify-content: flex-end; align-items: center; }
+      .demo-status { min-height: 20px; margin: 12px 0 0; color: var(--muted); font-size: 12px; }
+
       .value-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
       .value { padding: 30px; min-height: 245px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
       .value span { color: var(--teal); font: 700 11px 'Manrope'; }
@@ -253,6 +271,8 @@
         .menu { display: block; }
         .nav-inner > .nav-cta { display: none; }
         .hero-grid, .section-intro, .product-grid, .purpose-grid, .founder-card, .faq-grid, .contact-card { grid-template-columns: 1fr; gap: 42px; }
+        .demo-panel { grid-template-columns: 1fr; gap: 20px; }
+        .demo-action { justify-content: flex-start; }
         .hero-aside { border-left: 0; border-top: 1px solid var(--line); padding: 30px 0 0; }
         .company-grid, .value-grid { grid-template-columns: 1fr; }
         .company-item, .company-item + .company-item { padding: 26px 0; border-right: 0; border-bottom: 1px solid var(--line); min-height: auto; }
@@ -271,6 +291,8 @@
         .pricing-grid { grid-template-columns: 1fr; }
         .plan { min-height: auto; }
         .contact-card { padding: 45px 25px; }
+        .demo-panel { padding: 24px 20px; }
+        .demo-action { min-width: 0; }
         .footer-grid { flex-direction: column; align-items: flex-start; }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -399,6 +421,39 @@
             <div class="work-result"><p>Resultado de la interacción</p><strong>Cita registrada</strong></div>
           </div>
         </div>
+        <div class="container">
+          <div class="demo-panel" aria-labelledby="demo-title">
+            <div class="demo-copy">
+              <div class="section-label">Demostración directa</div>
+              <h3 id="demo-title">Habla con HeroX desde esta página.</h3>
+              <p>Prueba cómo atendería una llamada de tu empresa. La demostración dura máximo dos minutos y no crea citas reales.</p>
+              <span class="demo-notice">No compartas nombres, teléfonos, correos ni información sensible.</span>
+              <p class="demo-status" id="demoStatus" role="status" aria-live="polite">Presiona “Probar HeroX” y permite el uso del micrófono.</p>
+            </div>
+            <div class="demo-action">
+              <vapi-widget
+                public-key="9cf3411a-fae1-463f-899d-d9ae9f149cfb"
+                assistant-id="a09f8d83-843e-4355-9682-46a5a6adc610"
+                mode="voice"
+                theme="light"
+                size="compact"
+                radius="large"
+                base-color="#07110f"
+                accent-color="#65e5b8"
+                button-base-color="#07110f"
+                button-accent-color="#65e5b8"
+                main-label="Probar HeroX"
+                start-button-text="Iniciar llamada"
+                end-button-text="Finalizar"
+                empty-voice-message="Habla con HeroX durante dos minutos"
+                require-consent="true"
+                terms-content="Al iniciar aceptas usar el micrófono para esta demostración. No compartas datos personales ni sensibles. La conversación se procesa únicamente para prestar la prueba."
+                local-storage-key="nodic_herox_demo_consent"
+                show-transcript="false"
+              ></vapi-widget>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="fit" id="sectores">
@@ -500,6 +555,7 @@
       </div>
     </footer>
 
+    <script src="https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js" async type="text/javascript"></script>
     <script>
       const menuButton = document.getElementById('menuButton');
       const navLinks = document.getElementById('navLinks');
@@ -516,6 +572,18 @@
       document.querySelectorAll('.faq-question').forEach(button => button.addEventListener('click', () => {
         button.closest('.faq-item').classList.toggle('open');
       }));
+
+      const demoWidget = document.querySelector('vapi-widget');
+      const demoStatus = document.getElementById('demoStatus');
+      demoWidget.addEventListener('call-start', () => {
+        demoStatus.textContent = 'HeroX está atendiendo la demostración.';
+      });
+      demoWidget.addEventListener('call-end', () => {
+        demoStatus.textContent = 'Demostración terminada. Puedes volver a probar o solicitar una implementación para tu empresa.';
+      });
+      demoWidget.addEventListener('error', () => {
+        demoStatus.textContent = 'No pudimos iniciar la prueba. Revisa el permiso del micrófono o solicita una demostración por WhatsApp.';
+      });
     </script>
   </body>
 </html>
