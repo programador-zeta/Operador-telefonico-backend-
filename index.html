@@ -162,14 +162,10 @@
       .mission-block span, .vision-card span { display: block; color: var(--teal); font: 700 11px 'Manrope'; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 14px; }
       .mission-block h3 { font-size: 24px; letter-spacing: -.04em; margin-bottom: 11px; }
       .mission-block p { color: var(--muted); margin-bottom: 0; }
-      .builder-visual { margin: 0; }
-      .builder-frame { overflow: hidden; border-radius: var(--radius); border: 1px solid var(--soft-line); background: #f2eee6; }
-      .builder-frame img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
-      .builder-visual figcaption { display: flex; justify-content: space-between; gap: 22px; padding-top: 16px; color: var(--muted); font-size: 12px; }
-      .builder-visual figcaption strong { color: var(--ink); font-family: 'Manrope'; }
-      .vision-card { margin-top: 30px; padding: 31px; border-radius: var(--radius); background: var(--ink); color: white; }
+      .purpose-side { min-height: 100%; }
+      .vision-card { min-height: 100%; padding: 42px; border-radius: var(--radius); background: var(--ink); color: white; display: flex; flex-direction: column; justify-content: flex-end; }
       .vision-card span { color: var(--mint); }
-      .vision-card h3 { margin: 0; font-size: 24px; line-height: 1.35; letter-spacing: -.035em; }
+      .vision-card h3 { margin: 0; font-size: 27px; line-height: 1.35; letter-spacing: -.035em; }
 
       .founder { padding-top: 0; background: var(--white); }
       .founder-card { display: grid; grid-template-columns: .34fr .66fr; gap: 70px; padding: 54px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); align-items: start; }
@@ -214,8 +210,37 @@
       .demo-copy h3 { margin: 0 0 8px; font-size: 24px; letter-spacing: -.04em; }
       .demo-copy p { margin: 0; color: var(--muted); }
       .demo-notice { display: block; margin-top: 12px; color: var(--teal); font-size: 12px; font-weight: 600; }
-      .demo-action { min-width: 220px; min-height: 72px; display: flex; justify-content: flex-end; align-items: center; }
+      .demo-action { position: relative; min-width: 220px; min-height: 72px; display: flex; justify-content: flex-end; align-items: center; }
+      .demo-launcher { appearance: none; border: 0; border-radius: 999px; padding: 15px 23px; background: var(--ink); color: var(--white); font: 700 13px 'Manrope'; cursor: pointer; box-shadow: 0 10px 28px rgba(7,17,15,.16); transition: transform .2s ease, box-shadow .2s ease; }
+      .demo-launcher:hover { transform: translateY(-1px); box-shadow: 0 14px 34px rgba(7,17,15,.2); }
+      .demo-launcher[aria-expanded="true"] { background: var(--teal); }
+      .demo-widget-shell { position: absolute; z-index: 30; top: calc(100% + 12px); right: 0; width: min(390px, calc(100vw - 32px)); padding: 18px; border: 1px solid var(--line); border-radius: 20px; background: rgba(255,255,255,.98); box-shadow: 0 24px 70px rgba(7,17,15,.2); opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-10px) scale(.98); transform-origin: top right; transition: opacity .2s ease, transform .2s ease, visibility .2s ease; }
+      .demo-widget-shell.is-open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1); }
+      .demo-widget-head { display: flex; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: 14px; }
+      .demo-widget-head strong { font: 700 13px 'Manrope'; }
+      .demo-close { appearance: none; width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--ink); font-size: 19px; line-height: 1; cursor: pointer; }
+      .demo-widget-body { min-height: 84px; display: flex; justify-content: center; align-items: center; }
       .demo-status { min-height: 20px; margin: 12px 0 0; color: var(--muted); font-size: 12px; }
+
+      .upcoming { padding-top: 0; }
+      .upcoming-head { display: grid; grid-template-columns: 1fr .7fr; gap: 70px; align-items: end; margin-bottom: 34px; }
+      .upcoming-head h2 { margin: 0; max-width: 660px; }
+      .upcoming-head p { margin: 0; color: var(--muted); }
+      .upcoming-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+      .employee-card { min-height: 270px; padding: 26px; border: 1px solid var(--line); border-radius: 18px; background: linear-gradient(145deg, rgba(255,255,255,.72), rgba(238,242,240,.7)); display: flex; flex-direction: column; }
+      .employee-card.available { border-color: rgba(101,229,184,.5); background: var(--ink); color: var(--white); }
+      .employee-card.available .employee-code, .employee-card.available .employee-status { color: var(--mint); }
+      .employee-card.available p { color: rgba(255,255,255,.65); }
+      .employee-top { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+      .employee-code { color: var(--teal); font: 700 10px 'Manrope'; letter-spacing: .1em; text-transform: uppercase; }
+      .employee-lock { position: relative; width: 29px; height: 25px; border: 1.5px solid #9ba6a2; border-radius: 8px; opacity: .8; }
+      .employee-lock::before { content: ''; position: absolute; width: 12px; height: 10px; left: 7px; top: -8px; border: 1.5px solid #9ba6a2; border-bottom: 0; border-radius: 9px 9px 0 0; }
+      .employee-card h3 { margin: 56px 0 12px; font-size: 24px; letter-spacing: -.04em; }
+      .employee-card p { margin: 0; color: var(--muted); }
+      .employee-status { margin-top: auto; padding-top: 24px; color: #7f8a86; font-size: 11px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
+      .employee-demo-link { margin-top: 15px; color: var(--white); font-size: 12px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+      .upcoming-action { margin-top: 25px; }
+      .upcoming-action a { color: var(--ink); font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 
       .value-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
       .value { padding: 30px; min-height: 245px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -270,9 +295,11 @@
         .nav-links a { padding: 10px; }
         .menu { display: block; }
         .nav-inner > .nav-cta { display: none; }
-        .hero-grid, .section-intro, .product-grid, .purpose-grid, .founder-card, .faq-grid, .contact-card { grid-template-columns: 1fr; gap: 42px; }
+        .hero-grid, .section-intro, .product-grid, .purpose-grid, .founder-card, .faq-grid, .contact-card, .upcoming-head { grid-template-columns: 1fr; gap: 42px; }
         .demo-panel { grid-template-columns: 1fr; gap: 20px; }
         .demo-action { justify-content: flex-start; }
+        .demo-widget-shell { left: 0; right: auto; transform-origin: top left; }
+        .upcoming-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .hero-aside { border-left: 0; border-top: 1px solid var(--line); padding: 30px 0 0; }
         .company-grid, .value-grid { grid-template-columns: 1fr; }
         .company-item, .company-item + .company-item { padding: 26px 0; border-right: 0; border-bottom: 1px solid var(--line); min-height: auto; }
@@ -293,6 +320,8 @@
         .contact-card { padding: 45px 25px; }
         .demo-panel { padding: 24px 20px; }
         .demo-action { min-width: 0; }
+        .demo-widget-shell { position: fixed; top: auto; right: 16px; bottom: 16px; left: 16px; width: auto; transform-origin: bottom center; }
+        .upcoming-grid { grid-template-columns: 1fr; }
         .footer-grid { flex-direction: column; align-items: flex-start; }
       }
       @media (prefers-reduced-motion: reduce) {
@@ -368,13 +397,7 @@
               <p>Nuestra misión es desarrollar empleados digitales capaces de asumir tareas operativas repetitivas y de alto volumen, permitiendo que las organizaciones reduzcan costos, aumenten su capacidad operativa y aprovechen mejor el talento humano.</p>
             </article>
           </div>
-          <div>
-            <figure class="builder-visual">
-              <div class="builder-frame">
-                <img src="https://raw.githubusercontent.com/programador-zeta/Operador-telefonico-backend-/main/nodic-builder.webp?v=2" alt="Pequeño robot de NODIC programando en un entorno digital" width="1440" height="960" loading="lazy" />
-              </div>
-              <figcaption><strong>Hoy, HeroX.</strong><span>Mañana, una familia completa de empleados digitales.</span></figcaption>
-            </figure>
+          <div class="purpose-side">
             <article class="vision-card">
               <span>Visión</span>
               <h3>Construir un ecosistema de empleados digitales especializados que permita a las empresas integrar equipos formados por personas y tecnología, impulsando una nueva forma de trabajar basada en la eficiencia, la innovación y el crecimiento.</h3>
@@ -430,29 +453,81 @@
               <span class="demo-notice">No compartas nombres, teléfonos, correos ni información sensible.</span>
               <p class="demo-status" id="demoStatus" role="status" aria-live="polite">Presiona “Probar HeroX” y permite el uso del micrófono.</p>
             </div>
-            <div class="demo-action">
-              <vapi-widget
-                public-key="9cf3411a-fae1-463f-899d-d9ae9f149cfb"
-                assistant-id="a09f8d83-843e-4355-9682-46a5a6adc610"
-                mode="voice"
-                theme="light"
-                size="compact"
-                radius="large"
-                base-color="#07110f"
-                accent-color="#65e5b8"
-                button-base-color="#07110f"
-                button-accent-color="#65e5b8"
-                main-label="Probar HeroX"
-                start-button-text="Iniciar llamada"
-                end-button-text="Finalizar"
-                empty-voice-message="Habla con HeroX durante dos minutos"
-                require-consent="true"
-                terms-content="Al iniciar aceptas usar el micrófono para esta demostración. No compartas datos personales ni sensibles. La conversación se procesa únicamente para prestar la prueba."
-                local-storage-key="nodic_herox_demo_consent"
-                show-transcript="false"
-              ></vapi-widget>
+            <div class="demo-action" id="demoAction">
+              <button class="demo-launcher" id="demoLauncher" type="button" aria-expanded="false" aria-controls="heroXDemoPanel">Probar HeroX</button>
+              <div class="demo-widget-shell" id="heroXDemoPanel" role="dialog" aria-modal="false" aria-label="Prueba de llamada con HeroX" aria-hidden="true">
+                <div class="demo-widget-head"><strong>Prueba de llamada · HeroX</strong><button class="demo-close" id="demoClose" type="button" aria-label="Cerrar prueba">×</button></div>
+                <div class="demo-widget-body">
+                  <vapi-widget
+                    public-key="9cf3411a-fae1-463f-899d-d9ae9f149cfb"
+                    assistant-id="a09f8d83-843e-4355-9682-46a5a6adc610"
+                    mode="voice"
+                    theme="light"
+                    size="compact"
+                    radius="large"
+                    base-color="#07110f"
+                    accent-color="#65e5b8"
+                    button-base-color="#07110f"
+                    button-accent-color="#65e5b8"
+                    main-label="Iniciar llamada"
+                    start-button-text="Iniciar llamada"
+                    end-button-text="Finalizar"
+                    empty-voice-message="Habla con HeroX durante dos minutos"
+                    require-consent="true"
+                    terms-content="Al iniciar aceptas usar el micrófono para esta demostración. No compartas datos personales ni sensibles. La conversación se procesa únicamente para prestar la prueba."
+                    local-storage-key="nodic_herox_demo_consent"
+                    show-transcript="false"
+                  ></vapi-widget>
+                </div>
+              </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section class="upcoming" id="proximos-empleados">
+        <div class="container">
+          <div class="upcoming-head">
+            <div>
+              <div class="section-label">Empleados digitales NODIC</div>
+              <h2>HeroX está disponible. Cuatro nuevos puestos están en desarrollo.</h2>
+            </div>
+            <p>HeroX es el único empleado disponible hoy. Los siguientes puestos forman parte de nuestra ruta de desarrollo y todavía no están disponibles para contratación.</p>
+          </div>
+          <div class="upcoming-grid" aria-label="Catálogo de empleados digitales de NODIC AI">
+            <article class="employee-card available">
+              <div class="employee-top"><span class="employee-code">Empleado digital 001</span><span class="status">Activo</span></div>
+              <h3>HeroX</h3>
+              <p>Operador telefónico digital que atiende, responde dudas autorizadas, agenda y escala casos.</p>
+              <div class="employee-status">Disponible hoy</div>
+              <a class="employee-demo-link" href="#herox">Probar demostración ↗</a>
+            </article>
+            <article class="employee-card" aria-disabled="true">
+              <div class="employee-top"><span class="employee-code">Empleado digital 002</span><span class="employee-lock" aria-hidden="true"></span></div>
+              <h3>Reclutador digital</h3>
+              <p>Atiende candidatos, realiza una preselección autorizada y agenda entrevistas con el equipo de RH.</p>
+              <div class="employee-status">En desarrollo</div>
+            </article>
+            <article class="employee-card" aria-disabled="true">
+              <div class="employee-top"><span class="employee-code">Empleado digital 003</span><span class="employee-lock" aria-hidden="true"></span></div>
+              <h3>Gestor digital de leads</h3>
+              <p>Recibe, califica y da seguimiento a prospectos hasta convertirlos en oportunidades para el equipo comercial.</p>
+              <div class="employee-status">En desarrollo</div>
+            </article>
+            <article class="employee-card" aria-disabled="true">
+              <div class="employee-top"><span class="employee-code">Empleado digital 004</span><span class="employee-lock" aria-hidden="true"></span></div>
+              <h3>Gestor digital de pagos</h3>
+              <p>Da seguimiento a pagos pendientes, envía recordatorios autorizados y escala los casos que requieren atención humana.</p>
+              <div class="employee-status">En desarrollo</div>
+            </article>
+            <article class="employee-card" aria-disabled="true">
+              <div class="employee-top"><span class="employee-code">Empleado digital 005</span><span class="employee-lock" aria-hidden="true"></span></div>
+              <h3>Coordinador digital de servicios</h3>
+              <p>Recibe solicitudes, coordina responsables y da seguimiento hasta confirmar que el servicio fue atendido.</p>
+              <div class="employee-status">En desarrollo</div>
+            </article>
+          </div>
+          <div class="upcoming-action"><a href="https://wa.me/525565211407?text=Hola%20NODIC%20AI.%20Quiero%20recibir%20avisos%20sobre%20los%20pr%C3%B3ximos%20empleados%20digitales." target="_blank" rel="noreferrer">Avísame cuando estén disponibles ↗</a></div>
         </div>
       </section>
 
@@ -573,16 +648,76 @@
         button.closest('.faq-item').classList.toggle('open');
       }));
 
-      const demoWidget = document.querySelector('vapi-widget');
       const demoStatus = document.getElementById('demoStatus');
-      demoWidget.addEventListener('call-start', () => {
-        demoStatus.textContent = 'HeroX está atendiendo la demostración.';
+      const demoAction = document.getElementById('demoAction');
+      const demoLauncher = document.getElementById('demoLauncher');
+      const demoShell = document.getElementById('heroXDemoPanel');
+      const demoClose = document.getElementById('demoClose');
+      const resetDemoWidget = (widget, delay = 350) => {
+        if (!widget || widget.dataset.resetPending === 'true') return;
+        widget.dataset.resetPending = 'true';
+        window.setTimeout(() => {
+          if (!widget.isConnected) return;
+          const freshWidget = widget.cloneNode(true);
+          freshWidget.removeAttribute('data-reset-pending');
+          widget.replaceWith(freshWidget);
+          connectDemoWidget(freshWidget);
+        }, delay);
+      };
+
+      const openDemo = () => {
+        demoShell.classList.add('is-open');
+        demoShell.setAttribute('aria-hidden', 'false');
+        demoLauncher.setAttribute('aria-expanded', 'true');
+        demoStatus.textContent = 'Panel abierto. Presiona “Iniciar llamada” y permite el uso del micrófono.';
+      };
+
+      const closeDemo = ({ restoreFocus = false, delay = 220 } = {}) => {
+        if (!demoShell.classList.contains('is-open')) return;
+        demoShell.classList.remove('is-open');
+        demoShell.setAttribute('aria-hidden', 'true');
+        demoLauncher.setAttribute('aria-expanded', 'false');
+        demoStatus.textContent = 'La demostración está lista. Puedes abrirla nuevamente cuando quieras.';
+        resetDemoWidget(demoShell.querySelector('vapi-widget'), delay);
+        if (restoreFocus) demoLauncher.focus();
+      };
+
+      const connectDemoWidget = widget => {
+        if (!widget) return;
+        widget.addEventListener('call-start', () => {
+          demoStatus.textContent = 'HeroX está atendiendo la demostración.';
+        });
+        widget.addEventListener('call-end', () => {
+          demoStatus.textContent = 'Demostración terminada. Puedes volver a probar o solicitar una implementación para tu empresa.';
+          window.setTimeout(() => closeDemo({ delay: 0 }), 450);
+        });
+        widget.addEventListener('error', () => {
+          demoStatus.textContent = 'No pudimos iniciar la prueba. Revisa el permiso del micrófono o solicita una demostración por WhatsApp.';
+          window.setTimeout(() => closeDemo({ delay: 0 }), 900);
+        });
+      };
+
+      connectDemoWidget(document.querySelector('vapi-widget'));
+
+      demoLauncher.addEventListener('click', () => {
+        if (demoShell.classList.contains('is-open')) closeDemo({ restoreFocus: true });
+        else openDemo();
       });
-      demoWidget.addEventListener('call-end', () => {
-        demoStatus.textContent = 'Demostración terminada. Puedes volver a probar o solicitar una implementación para tu empresa.';
+
+      demoClose.addEventListener('click', () => closeDemo({ restoreFocus: true }));
+
+      document.querySelectorAll('.employee-demo-link').forEach(link => link.addEventListener('click', event => {
+        event.preventDefault();
+        document.getElementById('herox').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        window.setTimeout(openDemo, 450);
+      }));
+
+      document.addEventListener('pointerdown', event => {
+        if (demoShell.classList.contains('is-open') && !demoAction.contains(event.target)) closeDemo();
       });
-      demoWidget.addEventListener('error', () => {
-        demoStatus.textContent = 'No pudimos iniciar la prueba. Revisa el permiso del micrófono o solicita una demostración por WhatsApp.';
+
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && demoShell.classList.contains('is-open')) closeDemo({ restoreFocus: true });
       });
     </script>
   </body>
