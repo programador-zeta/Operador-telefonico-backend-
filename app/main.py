@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from fastapi import Body, Depends, FastAPI, Header, HTTPException
-from fastapi.responses import HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse, Response
 from fastapi.security import HTTPBasic, HTTPBasicCredentials
 from pydantic import ValidationError
 
@@ -28,6 +28,10 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 LANDING_PAGE_PATHS = (
     PROJECT_ROOT / "index.html",
     PROJECT_ROOT / "nodic-site" / "src" / "index.html",
+)
+BUILDER_IMAGE_PATHS = (
+    PROJECT_ROOT / "nodic-builder.webp",
+    PROJECT_ROOT / "nodic-site" / "src" / "assets" / "nodic-builder.webp",
 )
 
 
@@ -80,9 +84,23 @@ def root() -> HTMLResponse:
     raise HTTPException(status_code=503, detail="Landing page is not available")
 
 
+@app.head("/", response_class=Response)
+def root_head() -> Response:
+    """Allow hosting providers to verify the public site without downloading it."""
+    return Response(status_code=200)
+
+
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.get("/nodic-builder.webp", response_class=FileResponse)
+def nodic_builder_image() -> FileResponse:
+    for path in BUILDER_IMAGE_PATHS:
+        if path.exists():
+            return FileResponse(path, media_type="image/webp")
+    raise HTTPException(status_code=404, detail="Image asset is not available")
 
 
 @app.get(
