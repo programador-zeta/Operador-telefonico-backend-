@@ -359,6 +359,17 @@
         .sales-panel { grid-template-columns:1fr; }
         .plan-pilot { align-items:flex-start; flex-direction:column; }
       }
+      .catalog-roadmap { margin-top: 72px; padding-top: 44px; border-top: 1px solid var(--line); }
+      .roadmap-intro { margin-bottom: 30px; }
+      .roadmap-intro h2 { font-size: clamp(30px, 4vw, 48px); }
+      .roadmap-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .roadmap-card { min-height: 265px; }
+      .roadmap-card h3 { margin-top: 36px; }
+      @media (max-width: 980px) { .roadmap-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 650px) {
+        .catalog-roadmap { margin-top: 48px; padding-top: 30px; }
+        .roadmap-grid { grid-template-columns: 1fr; }
+      }
     </style>
   </head>
   <body>
@@ -425,6 +436,32 @@
               <div class="employee-status">Ventas y seguimiento comercial</div>
               <a class="button light catalog-button" href="#sales" data-agent="sales">Saber más <span aria-hidden="true">↗</span></a>
             </article>
+          </div>
+          <div class="catalog-roadmap">
+            <div class="section-intro roadmap-intro">
+              <div><div class="section-label">Próximos empleados digitales</div><h2>Más capacidad para tu operación.</h2></div>
+              <p>Estos puestos forman parte de nuestra hoja de ruta y todavía no están disponibles para contratación.</p>
+            </div>
+            <div class="upcoming-grid roadmap-grid" aria-label="Empleados digitales previstos">
+              <article class="employee-card roadmap-card">
+                <div class="employee-top"><span class="employee-code">Empleado digital 003</span><span class="employee-lock" aria-hidden="true"></span></div>
+                <h3>QuoteX</h3>
+                <p>Prepara cotizaciones con catálogos, precios y condiciones autorizadas, y las deja listas para revisión comercial.</p>
+                <div class="employee-status">Cotizaciones · Planificado</div>
+              </article>
+              <article class="employee-card roadmap-card">
+                <div class="employee-top"><span class="employee-code">Empleado digital 004</span><span class="employee-lock" aria-hidden="true"></span></div>
+                <h3>CollectX</h3>
+                <p>Detecta cuentas por cobrar a partir de registros autorizados, prepara recordatorios y organiza su seguimiento para el equipo responsable.</p>
+                <div class="employee-status">Cuentas por cobrar · Planificado</div>
+              </article>
+              <article class="employee-card roadmap-card">
+                <div class="employee-top"><span class="employee-code">Empleado digital 005</span><span class="employee-lock" aria-hidden="true"></span></div>
+                <h3>PayX</h3>
+                <p>Compara facturas y registros de pagos autorizados, identifica discrepancias y prepara conciliaciones para revisión humana.</p>
+                <div class="employee-status">Conciliación de pagos · Planificado</div>
+              </article>
+            </div>
           </div>
         </div>
       </section>
