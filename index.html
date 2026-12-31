@@ -328,6 +328,37 @@
         html { scroll-behavior: auto; }
         *, *::before, *::after { transition-duration: .01ms !important; }
       }
+          /* Catálogo y contratación: conserva el sistema de diseño de NODIC. */
+      [hidden] { display: none !important; }
+      section[id] { scroll-margin-top: 92px; }
+      .catalog { background: var(--paper); }
+      .catalog-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+      .catalog-grid .employee-card { min-height: 310px; }
+      .catalog-grid .employee-card h3 { margin-top: 32px; font-size: 32px; }
+      .status-preview { color: var(--teal); font: 700 11px 'Manrope'; }
+      .catalog-button { margin-top: 18px; width: fit-content; }
+      .employee-card.available .catalog-button { background: var(--mint); color: var(--ink); border-color: var(--mint); }
+      .agent-detail { padding-top: 60px; }
+      .agent-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
+      .talent-panel { grid-template-columns:1fr auto; }
+      .talent-demo { grid-column:1/-1; border-top:1px solid var(--line); padding-top:22px; }
+      .talent-chat { display:grid; gap:10px; margin-bottom:16px; }
+      .talent-message { padding:12px 16px; border-radius:12px; background:var(--paper); color:var(--ink); max-width:82%; justify-self:start; }
+      .talent-message.user { background:var(--mint); justify-self:end; }
+      .talent-options { display:flex; flex-wrap:wrap; gap:8px; }
+      button.button { font:600 14px 'DM Sans',system-ui,sans-serif; cursor:pointer; }
+      .talent-plans { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .plan-pilot { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:25px; }
+      .plan-pilot .pricing-note { margin:0; }
+      .contact-actions { display:grid; gap:12px; justify-items:start; }
+      .contact-actions p { font-weight:600; color:var(--mint); font-size:15px; }
+      .contact-actions small { color:rgba(255,255,255,.65); }
+      .contact-actions .button { justify-self:start; }
+      @media(max-width: 650px) {
+        .catalog-grid, .talent-plans { grid-template-columns:1fr; }
+        .talent-panel { grid-template-columns:1fr; }
+        .plan-pilot { align-items:flex-start; flex-direction:column; }
+      }
     </style>
   </head>
   <body>
@@ -341,8 +372,8 @@
           <a href="#nodic">NODIC</a>
           <a href="#vision">Visión</a>
           <a href="#fundador">Fundador</a>
-          <a href="#herox">HeroX</a>
-          <a href="#planes">Planes</a>
+          <a href="#agentes">Empleados digitales</a>
+          <a href="#contacto">Contratación</a>
           <a class="button nav-cta" href="#contacto">Solicitar demostración</a>
         </nav>
         <a class="button nav-cta" href="#contacto">Solicitar demostración</a>
@@ -358,8 +389,8 @@
             <h1>Creamos empleados digitales <span>para empresas.</span></h1>
             <p>Diseñamos trabajadores especializados que atienden, coordinan y ejecutan funciones reales dentro de una operación.</p>
             <div class="hero-actions">
-              <a class="button" href="#contacto">Conocer NODIC <span aria-hidden="true">↗</span></a>
-              <a class="button light" href="#herox">Ver nuestro primer empleado</a>
+              <a class="button" href="#agentes">Explorar empleados <span aria-hidden="true">↗</span></a>
+              <a class="button light" href="#contacto">Hablar con NODIC</a>
             </div>
           </div>
           <aside class="hero-aside" aria-label="Principios de NODIC AI">
@@ -370,6 +401,165 @@
               <div class="principle"><span>03</span><strong>Desempeño medible</strong></div>
             </div>
           </aside>
+        </div>
+      </section>
+
+      <section class="catalog" id="agentes">
+        <div class="container">
+          <div class="section-intro">
+            <div><div class="section-label">Empleados digitales NODIC</div><h2>Encuentra capacidad de trabajo para tu empresa.</h2></div>
+            <p>Elige un puesto, conoce su alcance, prueba una demostración y consulta las opciones para incorporarlo a tu equipo.</p>
+          </div>
+          <div class="catalog-grid" aria-label="Catálogo de empleados digitales">
+            <article class="employee-card available">
+              <div class="employee-top"><span class="employee-code">Empleado digital 001</span><span class="status">Demo de voz</span></div>
+              <h3>HeroX</h3>
+              <p>Recepción y oportunidades comerciales. Atiende llamadas, registra solicitudes, consulta disponibilidad y coordina citas.</p>
+              <div class="employee-status">Atención al cliente y ventas entrantes</div>
+              <a class="button catalog-button" href="#herox" data-agent="herox">Saber más <span aria-hidden="true">↗</span></a>
+            </article>
+            <article class="employee-card">
+              <div class="employee-top"><span class="employee-code">Empleado digital 002</span><span class="status-preview">Piloto en preparación</span></div>
+              <h3>Talent</h3>
+              <p>Reclutamiento operativo. Recibe postulaciones, recopila respuestas a preguntas de la vacante y prepara información para revisión humana.</p>
+              <div class="employee-status">Recursos humanos</div>
+              <a class="button light catalog-button" href="#talent" data-agent="talent">Saber más <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section id="herox" class="agent-detail" hidden>
+        <div class="container product-grid">
+          <div class="product-copy">
+            <div class="section-label">Empleado digital 001</div>
+            <h2>Convierte llamadas en oportunidades.</h2>
+            <p>HeroX es nuestro empleado digital de recepción y atención comercial. Atiende llamadas, responde dudas con información autorizada, registra solicitudes, consulta disponibilidad y agenda citas o canaliza casos al equipo.</p>
+            <div class="product-meta">
+              <span><i></i> Atención telefónica</span>
+              <span><i></i> Agenda y solicitudes</span>
+              <span><i></i> Escalamiento humano</span>
+            </div>
+          </div>
+          <div class="work-card" aria-label="Ejemplo del trabajo realizado por HeroX">
+            <div class="work-head">
+              <div class="work-id"><div class="avatar">HX</div><div><strong>HeroX</strong><small>Operador telefónico digital</small></div></div>
+              <div class="status">Ejemplo</div>
+            </div>
+            <div class="work-line"><div><span>Solicitud</span><strong>Prospecto solicita una visita</strong></div><b>Recibida</b></div>
+            <div class="work-line"><div><span>Acción</span><strong>Disponibilidad consultada</strong></div><b>Completa</b></div>
+            <div class="work-line"><div><span>Registro</span><strong>Cita y datos confirmados</strong></div><b>Guardado</b></div>
+            <div class="work-result"><p>Resultado de la interacción</p><strong>Cita registrada</strong></div>
+          </div>
+        </div>
+        <div class="container">
+          <div class="demo-panel" aria-labelledby="demo-title">
+            <div class="demo-copy">
+              <div class="section-label">Demostración directa</div>
+              <h3 id="demo-title">Habla con HeroX desde esta página.</h3>
+              <p>Prueba cómo atendería una llamada de tu empresa. La demostración está diseñada como una prueba breve sin crear citas reales.</p>
+              <span class="demo-notice">No compartas nombres, teléfonos, correos ni información sensible.</span>
+              <p class="demo-status" id="demoStatus" role="status" aria-live="polite">Presiona “Probar agente” y permite el uso del micrófono.</p>
+            </div>
+            <div class="demo-action" id="demoAction">
+              <button class="demo-launcher" id="demoLauncher" type="button" aria-expanded="false" aria-controls="heroXDemoPanel">Probar agente</button>
+              <div class="demo-widget-shell" id="heroXDemoPanel" role="dialog" aria-modal="false" aria-label="Prueba de llamada con HeroX" aria-hidden="true">
+                <div class="demo-widget-head"><strong>Prueba de llamada · HeroX</strong><button class="demo-close" id="demoClose" type="button" aria-label="Cerrar prueba">×</button></div>
+                <div class="demo-widget-body">
+                  <vapi-widget
+                    public-key="9cf3411a-fae1-463f-899d-d9ae9f149cfb"
+                    assistant-id="a09f8d83-843e-4355-9682-46a5a6adc610"
+                    mode="voice"
+                    theme="light"
+                    size="compact"
+                    radius="large"
+                    base-color="#07110f"
+                    accent-color="#65e5b8"
+                    button-base-color="#07110f"
+                    button-accent-color="#65e5b8"
+                    main-label="Iniciar llamada"
+                    start-button-text="Iniciar llamada"
+                    end-button-text="Finalizar"
+                    empty-voice-message="Habla con HeroX durante dos minutos"
+                    require-consent="true"
+                    terms-content="Al iniciar aceptas usar el micrófono para esta demostración. No compartas datos personales ni sensibles. La conversación se procesa únicamente para prestar la prueba."
+                    local-storage-key="nodic_herox_demo_consent"
+                    show-transcript="false"
+                  ></vapi-widget>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="agent-actions"><a class="button" href="#planes" data-plans="herox">Contratar agente <span aria-hidden="true">↗</span></a><a class="button light" href="#agentes">Volver al catálogo</a></div>
+        </div>
+      </section>
+
+      <section id="talent" class="agent-detail" hidden>
+        <div class="container product-grid">
+          <div class="product-copy">
+            <div class="section-label">Empleado digital 002 · Piloto en preparación</div>
+            <h2>Recibe postulaciones sin saturar a tu equipo.</h2>
+            <p>Talent conduce entrevistas iniciales estructuradas por vacante, recopila respuestas y prepara un resumen para que Recursos Humanos revise cada candidatura. La selección final corresponde al equipo humano.</p>
+            <div class="product-meta"><span><i></i> Postulación por WhatsApp (prevista)</span><span><i></i> Preguntas configurables</span><span><i></i> Revisión humana</span></div>
+          </div>
+          <div class="work-card" aria-label="Ejemplo de un proceso de Talent">
+            <div class="work-head"><div class="work-id"><div class="avatar">TL</div><div><strong>Talent</strong><small>Reclutador digital</small></div></div><div class="status">Ejemplo</div></div>
+            <div class="work-line"><div><span>Solicitud</span><strong>Postulación a asesor de ventas</strong></div><b>Recibida</b></div>
+            <div class="work-line"><div><span>Entrevista</span><strong>Respuestas a preguntas del puesto</strong></div><b>Completa</b></div>
+            <div class="work-line"><div><span>Resultado</span><strong>Resumen de las respuestas</strong></div><b>Por revisar</b></div>
+            <div class="work-result"><p>Decisión a cargo de Recursos Humanos</p><strong>Revisión humana</strong></div>
+          </div>
+        </div>
+        <div class="container">
+          <div class="demo-panel talent-panel">
+            <div class="demo-copy">
+              <div class="section-label">Demostración interactiva</div>
+              <h3>Experimenta una entrevista de ejemplo.</h3>
+              <p>Simulación guiada en esta página, no conectada a WhatsApp ni al backend. No se recopilan datos personales.</p>
+            </div>
+            <div class="demo-action"><button class="demo-launcher" id="talentStart" type="button" aria-controls="talentDemo" aria-expanded="false">Probar agente</button></div>
+            <div class="talent-demo" id="talentDemo" hidden>
+              <div class="talent-chat" id="talentChat" role="log" aria-live="polite"></div>
+              <div class="talent-options" id="talentOptions"></div>
+            </div>
+          </div>
+          <div class="agent-actions"><a class="button" href="#planes" data-plans="talent">Contratar agente <span aria-hidden="true">↗</span></a><a class="button light" href="#agentes">Volver al catálogo</a></div>
+        </div>
+      </section>
+      <section class="pricing" id="planes" hidden>
+        <div class="container">
+          <div class="section-intro">
+            <div><div class="section-label">Planes por empleado</div><h2 id="planTitle">Capacidad que crece con tu empresa.</h2></div>
+            <p id="planDescription">Elige una opción para conversar con nuestro equipo sobre disponibilidad, alcance e implementación.</p>
+          </div>
+          <div class="pricing-grid agent-pricing" id="heroPlans">
+            <article class="plan">
+              <div class="plan-label">Para iniciar</div><h3>Operación</h3><div class="price">$4,900<small>MXN + IVA / mes</small></div>
+              <ul><li>400 minutos incluidos</li><li>1 unidad operativa</li><li>1 agenda y reglas propias</li><li>$6.00 por minuto adicional</li></ul>
+              <a class="button light" href="#contacto" data-select-agent="herox" data-plan="Operación">Elegir Operación</a>
+            </article>
+            <article class="plan featured">
+              <div class="plan-label">Recomendado</div><h3>Empresa</h3><div class="price">$8,900<small>MXN + IVA / mes</small></div>
+              <ul><li>1,000 minutos incluidos</li><li>Hasta 2 unidades</li><li>Departamentos o agendas</li><li>$5.50 por minuto adicional</li></ul>
+              <a class="button" href="#contacto" data-select-agent="herox" data-plan="Empresa">Elegir Empresa</a>
+            </article>
+            <article class="plan">
+              <div class="plan-label">Varias ubicaciones</div><h3>Multisede</h3><div class="price">$14,900<small>MXN + IVA / mes</small></div>
+              <ul><li>2,000 minutos incluidos</li><li>Hasta 4 unidades</li><li>Sucursales o departamentos</li><li>$5.00 por minuto adicional</li></ul>
+              <a class="button light" href="#contacto" data-select-agent="herox" data-plan="Multisede">Elegir Multisede</a>
+            </article>
+            <article class="plan">
+              <div class="plan-label">Alto volumen</div><h3>Corporativo</h3><div class="price">$24,900<small>MXN + IVA / mes · desde</small></div>
+              <ul><li>3,500 minutos incluidos</li><li>Hasta 6 unidades</li><li>Diseño según operación</li><li>$4.75 por minuto adicional</li></ul>
+              <a class="button light" href="#contacto" data-select-agent="herox" data-plan="Corporativo">Elegir Corporativo</a>
+            </article>
+          </div>
+          <div id="heroPilot" class="plan-pilot"><p class="pricing-note">Piloto: $1,490 + IVA · 14 días · 100 minutos. Implementación y conexiones especiales se cotizan según alcance. Precios y disponibilidad se confirman con NODIC antes de contratar.</p><a class="button light" href="#contacto" data-select-agent="herox" data-plan="Piloto 14 días">Solicitar piloto</a></div>
+          <div class="pricing-grid talent-plans" id="talentPlans" hidden>
+            <article class="plan"><div class="plan-label">Validación controlada</div><h3>Piloto</h3><div class="price">$499<small>MXN + IVA · precio propuesto</small></div><ul><li>15 días de piloto</li><li>1 vacante de prueba</li><li>Alcance y volumen por confirmar</li><li>Revisión humana de postulaciones</li></ul><a class="button light" href="#contacto" data-select-agent="talent" data-plan="Piloto">Solicitar piloto</a></article>
+            <article class="plan featured"><div class="plan-label">Reclutamiento recurrente</div><h3>Esencial</h3><div class="price">$999<small>MXN + IVA / mes · precio propuesto</small></div><ul><li>Hasta 100 postulaciones al mes (propuesto)</li><li>Preguntas por vacante</li><li>Consulta de respuestas</li><li>Alcance sujeto a disponibilidad</li></ul><a class="button" href="#contacto" data-select-agent="talent" data-plan="Esencial">Elegir Esencial</a></article>
+            <article class="plan"><div class="plan-label">Mayor volumen</div><h3>Profesional</h3><div class="price">$1,999<small>MXN + IVA / mes · precio propuesto</small></div><ul><li>Hasta 300 postulaciones al mes (propuesto)</li><li>Varias vacantes</li><li>Reportes para RH</li><li>Implementación por validar</li></ul><a class="button light" href="#contacto" data-select-agent="talent" data-plan="Profesional">Elegir Profesional</a></article>
+          </div>
+          <p class="pricing-note" id="talentNote" hidden>Talent está en preparación. Estos planes son propuestas para validar demanda; no constituyen una oferta definitiva ni implican cobro o activación automática.</p>
         </div>
       </section>
 
@@ -421,127 +611,17 @@
         </div>
       </section>
 
-      <section id="herox">
-        <div class="container product-grid">
-          <div class="product-copy">
-            <div class="section-label">Empleado digital 001</div>
-            <h2>HeroX es el primer trabajador creado por NODIC.</h2>
-            <p>Un operador telefónico digital que atiende llamadas, resuelve dudas autorizadas, califica solicitudes, agenda y escala los casos que requieren intervención humana.</p>
-            <div class="product-meta">
-              <span><i></i> Español e inglés</span>
-              <span><i></i> Disponible 24/7</span>
-              <span><i></i> Métricas operativas</span>
-            </div>
-          </div>
-          <div class="work-card" aria-label="Ejemplo del trabajo realizado por HeroX">
-            <div class="work-head">
-              <div class="work-id"><div class="avatar">HX</div><div><strong>HeroX</strong><small>Operador telefónico digital</small></div></div>
-              <div class="status">Activo</div>
-            </div>
-            <div class="work-line"><div><span>Solicitud</span><strong>Prospecto solicita una visita</strong></div><b>Recibida</b></div>
-            <div class="work-line"><div><span>Acción</span><strong>Disponibilidad consultada</strong></div><b>Completa</b></div>
-            <div class="work-line"><div><span>Registro</span><strong>Cita y datos confirmados</strong></div><b>Guardado</b></div>
-            <div class="work-result"><p>Resultado de la interacción</p><strong>Cita registrada</strong></div>
-          </div>
-        </div>
-        <div class="container">
-          <div class="demo-panel" aria-labelledby="demo-title">
-            <div class="demo-copy">
-              <div class="section-label">Demostración directa</div>
-              <h3 id="demo-title">Habla con HeroX desde esta página.</h3>
-              <p>Prueba cómo atendería una llamada de tu empresa. La demostración dura máximo dos minutos y no crea citas reales.</p>
-              <span class="demo-notice">No compartas nombres, teléfonos, correos ni información sensible.</span>
-              <p class="demo-status" id="demoStatus" role="status" aria-live="polite">Presiona “Probar HeroX” y permite el uso del micrófono.</p>
-            </div>
-            <div class="demo-action" id="demoAction">
-              <button class="demo-launcher" id="demoLauncher" type="button" aria-expanded="false" aria-controls="heroXDemoPanel">Probar HeroX</button>
-              <div class="demo-widget-shell" id="heroXDemoPanel" role="dialog" aria-modal="false" aria-label="Prueba de llamada con HeroX" aria-hidden="true">
-                <div class="demo-widget-head"><strong>Prueba de llamada · HeroX</strong><button class="demo-close" id="demoClose" type="button" aria-label="Cerrar prueba">×</button></div>
-                <div class="demo-widget-body">
-                  <vapi-widget
-                    public-key="9cf3411a-fae1-463f-899d-d9ae9f149cfb"
-                    assistant-id="a09f8d83-843e-4355-9682-46a5a6adc610"
-                    mode="voice"
-                    theme="light"
-                    size="compact"
-                    radius="large"
-                    base-color="#07110f"
-                    accent-color="#65e5b8"
-                    button-base-color="#07110f"
-                    button-accent-color="#65e5b8"
-                    main-label="Iniciar llamada"
-                    start-button-text="Iniciar llamada"
-                    end-button-text="Finalizar"
-                    empty-voice-message="Habla con HeroX durante dos minutos"
-                    require-consent="true"
-                    terms-content="Al iniciar aceptas usar el micrófono para esta demostración. No compartas datos personales ni sensibles. La conversación se procesa únicamente para prestar la prueba."
-                    local-storage-key="nodic_herox_demo_consent"
-                    show-transcript="false"
-                  ></vapi-widget>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="upcoming" id="proximos-empleados">
-        <div class="container">
-          <div class="upcoming-head">
-            <div>
-              <div class="section-label">Empleados digitales NODIC</div>
-              <h2>HeroX está disponible. Cuatro nuevos puestos están en desarrollo.</h2>
-            </div>
-            <p>HeroX es el único empleado disponible hoy. Los siguientes puestos forman parte de nuestra ruta de desarrollo y todavía no están disponibles para contratación.</p>
-          </div>
-          <div class="upcoming-grid" aria-label="Catálogo de empleados digitales de NODIC AI">
-            <article class="employee-card available">
-              <div class="employee-top"><span class="employee-code">Empleado digital 001</span><span class="status">Activo</span></div>
-              <h3>HeroX</h3>
-              <p>Operador telefónico digital que atiende, responde dudas autorizadas, agenda y escala casos.</p>
-              <div class="employee-status">Disponible hoy</div>
-              <a class="employee-demo-link" href="#herox">Probar demostración ↗</a>
-            </article>
-            <article class="employee-card" aria-disabled="true">
-              <div class="employee-top"><span class="employee-code">Empleado digital 002</span><span class="employee-lock" aria-hidden="true"></span></div>
-              <h3>Reclutador digital</h3>
-              <p>Atiende candidatos, realiza una preselección autorizada y agenda entrevistas con el equipo de RH.</p>
-              <div class="employee-status">En desarrollo</div>
-            </article>
-            <article class="employee-card" aria-disabled="true">
-              <div class="employee-top"><span class="employee-code">Empleado digital 003</span><span class="employee-lock" aria-hidden="true"></span></div>
-              <h3>Gestor digital de leads</h3>
-              <p>Recibe, califica y da seguimiento a prospectos hasta convertirlos en oportunidades para el equipo comercial.</p>
-              <div class="employee-status">En desarrollo</div>
-            </article>
-            <article class="employee-card" aria-disabled="true">
-              <div class="employee-top"><span class="employee-code">Empleado digital 004</span><span class="employee-lock" aria-hidden="true"></span></div>
-              <h3>Gestor digital de pagos</h3>
-              <p>Da seguimiento a pagos pendientes, envía recordatorios autorizados y escala los casos que requieren atención humana.</p>
-              <div class="employee-status">En desarrollo</div>
-            </article>
-            <article class="employee-card" aria-disabled="true">
-              <div class="employee-top"><span class="employee-code">Empleado digital 005</span><span class="employee-lock" aria-hidden="true"></span></div>
-              <h3>Coordinador digital de servicios</h3>
-              <p>Recibe solicitudes, coordina responsables y da seguimiento hasta confirmar que el servicio fue atendido.</p>
-              <div class="employee-status">En desarrollo</div>
-            </article>
-          </div>
-          <div class="upcoming-action"><a href="https://wa.me/525565211407?text=Hola%20NODIC%20AI.%20Quiero%20recibir%20avisos%20sobre%20los%20pr%C3%B3ximos%20empleados%20digitales." target="_blank" rel="noreferrer">Avísame cuando estén disponibles ↗</a></div>
-        </div>
-      </section>
-
       <section class="fit" id="sectores">
         <div class="container">
           <div class="section-intro">
             <div><div class="section-label">Dónde genera valor</div><h2>Trabajo concreto, en operaciones reales.</h2></div>
-            <p>HeroX encaja donde una llamada puede convertirse en una visita, una cita, una cotización o un servicio.</p>
+            <p>Nuestros empleados están diseñados para tareas medibles: desde una cita u oportunidad comercial hasta la recepción de postulaciones.</p>
           </div>
           <div class="fit-list">
             <article class="fit-row"><span>01</span><h3>Bienes raíces</h3><p>Califica prospectos, responde disponibilidad y agenda visitas con asesores.</p></article>
             <article class="fit-row"><span>02</span><h3>Seguridad y mantenimiento</h3><p>Clasifica cotizaciones, solicitudes de servicio e incidencias antes de escalarlas.</p></article>
             <article class="fit-row"><span>03</span><h3>Servicios de salud</h3><p>Atiende dudas administrativas y organiza citas sin emitir diagnósticos.</p></article>
-            <article class="fit-row"><span>04</span><h3>Operaciones multisede</h3><p>Dirige cada solicitud a la sucursal, departamento o agenda correcta.</p></article>
+            <article class="fit-row"><span>04</span><h3>Comercio y operaciones multisede</h3><p>Organiza solicitudes, agendas y procesos de reclutamiento operativo por sucursal.</p></article>
           </div>
         </div>
       </section>
@@ -557,38 +637,6 @@
             <article class="value"><span>02</span><h3>Validamos el trabajo</h3><p>Probamos conversaciones, agenda, registros y casos delicados.</p></article>
             <article class="value"><span>03</span><h3>Activamos la operación</h3><p>El empleado entra en servicio con capacidad y métricas según el plan.</p></article>
           </div>
-        </div>
-      </section>
-
-      <section class="pricing" id="planes">
-        <div class="container">
-          <div class="section-intro">
-            <div><div class="section-label">Planes HeroX</div><h2>Capacidad que crece con tu empresa.</h2></div>
-            <p>Una misma base operativa que puede ampliarse a más áreas, agendas, sucursales y llamadas simultáneas.</p>
-          </div>
-          <div class="pricing-grid">
-            <article class="plan">
-              <div class="plan-label">Para iniciar</div><h3>Operación</h3><div class="price">$4,900<small>MXN + IVA / mes</small></div>
-              <ul><li>400 minutos incluidos</li><li>1 unidad operativa</li><li>1 agenda y reglas propias</li><li>$6.00 por minuto adicional</li></ul>
-              <a class="button light" href="#contacto">Solicitar información</a>
-            </article>
-            <article class="plan featured">
-              <div class="plan-label">Recomendado</div><h3>Empresa</h3><div class="price">$8,900<small>MXN + IVA / mes</small></div>
-              <ul><li>1,000 minutos incluidos</li><li>Hasta 2 unidades</li><li>Departamentos o agendas</li><li>$5.50 por minuto adicional</li></ul>
-              <a class="button" href="#contacto">Solicitar demostración</a>
-            </article>
-            <article class="plan">
-              <div class="plan-label">Varias ubicaciones</div><h3>Multisede</h3><div class="price">$14,900<small>MXN + IVA / mes</small></div>
-              <ul><li>2,000 minutos incluidos</li><li>Hasta 4 unidades</li><li>Sucursales o departamentos</li><li>$5.00 por minuto adicional</li></ul>
-              <a class="button light" href="#contacto">Solicitar información</a>
-            </article>
-            <article class="plan">
-              <div class="plan-label">Alto volumen</div><h3>Corporativo</h3><div class="price">$24,900<small>MXN + IVA / mes · desde</small></div>
-              <ul><li>3,500 minutos incluidos</li><li>Hasta 6 unidades</li><li>Diseño según operación</li><li>$4.75 por minuto adicional</li></ul>
-              <a class="button light" href="#contacto">Hablar con NODIC</a>
-            </article>
-          </div>
-          <p class="pricing-note">Piloto: $1,490 + IVA · 14 días · 100 minutos. La implementación y las conexiones especiales se cotizan según alcance.</p>
         </div>
       </section>
 
@@ -615,8 +663,8 @@
       <section class="contact" id="contacto">
         <div class="container">
           <div class="contact-card">
-            <div><div class="section-label" style="color:var(--mint)">Habla con NODIC AI</div><h2>Conoce cómo se incorpora un empleado digital.</h2><p>Solicita una demostración breve de HeroX y revisemos qué función puede asumir dentro de tu empresa.</p></div>
-            <a class="button" href="https://wa.me/525565211407?text=Hola%20NODIC%20AI.%20Quiero%20solicitar%20una%20demostraci%C3%B3n%20de%20HeroX." target="_blank" rel="noreferrer">Solicitar demostración por WhatsApp <span aria-hidden="true">↗</span></a>
+            <div><div class="section-label" style="color:var(--mint)">Habla con NODIC AI</div><h2>Conoce cómo se incorpora un empleado digital.</h2><p>Elige un empleado digital y un plan. Nuestro equipo te ayudará a confirmar disponibilidad, alcance, costos e implementación.</p></div>
+            <div class="contact-actions"><p id="contactSelection" role="status">Asesoría comercial general</p><a class="button" id="commercialContact" href="https://wa.me/525565211407?text=Hola%20NODIC%20AI.%20Me%20interesa%20conocer%20sus%20empleados%20digitales." target="_blank" rel="noopener noreferrer">Contactar por WhatsApp <span aria-hidden="true">↗</span></a><small>El enlace abre WhatsApp con tu solicitud preparada. Tú decides cuándo enviarla. No se realiza ningún cobro en esta página.</small></div>
           </div>
         </div>
       </section>
@@ -626,7 +674,7 @@
       <div class="container footer-grid">
         <a class="brand" href="#inicio"><span class="brand-mark"></span><span>NODIC <small>AI</small></span></a>
         <span>Fuerza laboral digital</span>
-        <span>© 2026 NODIC AI</span>
+        <span>© 2027 NODIC AI</span>
       </div>
     </footer>
 
@@ -706,11 +754,93 @@
 
       demoClose.addEventListener('click', () => closeDemo({ restoreFocus: true }));
 
-      document.querySelectorAll('.employee-demo-link').forEach(link => link.addEventListener('click', event => {
-        event.preventDefault();
-        document.getElementById('herox').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        window.setTimeout(openDemo, 450);
+      const agentLabels = { herox: 'HeroX', talent: 'Talent' };
+      const selectAgent = (agent) => {
+        if (!Object.hasOwn(agentLabels, agent)) return;
+        if (agent !== 'herox') closeDemo();
+        document.getElementById('herox').hidden = agent !== 'herox';
+        document.getElementById('talent').hidden = agent !== 'talent';
+        document.getElementById('planes').hidden = true;
+      };
+      document.querySelectorAll('[data-agent]').forEach(link => link.addEventListener('click', () => selectAgent(link.dataset.agent)));
+      const showPlans = agent => {
+        if (!Object.hasOwn(agentLabels, agent)) return;
+        closeDemo();
+        document.getElementById('heroPlans').hidden = agent !== 'herox';
+        document.getElementById('heroPilot').hidden = agent !== 'herox';
+        document.getElementById('talentPlans').hidden = agent !== 'talent';
+        document.getElementById('talentNote').hidden = agent !== 'talent';
+        document.getElementById('planTitle').textContent = 'Planes de ' + agentLabels[agent];
+        document.getElementById('planes').hidden = false;
+      };
+      document.querySelectorAll('[data-plans]').forEach(link => link.addEventListener('click', () => showPlans(link.dataset.plans)));
+      document.querySelectorAll('[data-select-agent]').forEach(link => link.addEventListener('click', () => {
+        const name = agentLabels[link.dataset.selectAgent];
+        const plan = link.dataset.plan;
+        document.getElementById('contactSelection').textContent = name + ' · ' + plan;
+        const msg = 'Hola NODIC AI. Me interesa solicitar información para contratar ' + name + ', plan ' + plan + '. ¿Podemos revisar el alcance y disponibilidad para mi empresa?';
+        document.getElementById('commercialContact').href = 'https://wa.me/525565211407?text=' + encodeURIComponent(msg);
       }));
+      const talentStart = document.getElementById('talentStart');
+      const talentDemo = document.getElementById('talentDemo');
+      const talentChat = document.getElementById('talentChat');
+      const talentOptions = document.getElementById('talentOptions');
+      const scenario = [
+        { question: 'Hola. Soy Talent, el reclutador de una empresa ficticia. ¿Te interesa la vacante de asesor de ventas?', options: ['Sí, me interesa', 'Quiero conocer otra vacante'] },
+        { question: '¿Tienes experiencia en ventas o atención al cliente?', options: ['Sí, dos años', 'No, estoy comenzando'] },
+        { question: '¿Puedes trabajar turnos rotativos?', options: ['Sí', 'Necesito revisar los horarios'] }
+      ];
+      function addTalentMessage(text, user = false) {
+        const message = document.createElement('div');
+        message.className = 'talent-message' + (user ? ' user' : '');
+        message.textContent = text;
+        talentChat.appendChild(message);
+      }
+      function talentStep(i, answers = []) {
+        talentOptions.replaceChildren();
+        if (i === scenario.length) {
+          addTalentMessage('Simulación completada. Resumen de ejemplo: experiencia — ' + answers[1] + '; disponibilidad — ' + answers[2] + '. Un reclutador humano revisaría estas respuestas.');
+          const reset = document.createElement('button');
+          reset.type = 'button'; reset.className = 'button light'; reset.textContent = 'Repetir prueba';
+          reset.onclick = startTalent; talentOptions.appendChild(reset);
+          const next = document.createElement('a');
+          next.className = 'button'; next.href = '#planes'; next.textContent = 'Contratar agente';
+          next.onclick = () => showPlans('talent'); talentOptions.appendChild(next); return;
+        }
+        addTalentMessage(scenario[i].question);
+        scenario[i].options.forEach(option => {
+          const button = document.createElement('button');
+          button.type = 'button'; button.className = 'button light'; button.textContent = option;
+          button.onclick = () => {
+            addTalentMessage(option, true);
+            if (i === 0 && option === 'Quiero conocer otra vacante') {
+              addTalentMessage('En esta demostración solo existe una vacante ficticia. Puedes repetir la prueba sin enviar datos.');
+              talentOptions.replaceChildren();
+              const reset = document.createElement('button'); reset.type = 'button'; reset.className = 'button light'; reset.textContent = 'Repetir prueba'; reset.onclick = startTalent; talentOptions.appendChild(reset);
+            } else talentStep(i + 1, [...answers, option]);
+          };
+          talentOptions.appendChild(button);
+        });
+      }
+      function startTalent() {
+        talentDemo.hidden = false;
+        talentStart.setAttribute('aria-expanded','true');
+        talentChat.replaceChildren();
+        talentStep(0);
+      }
+      talentStart.addEventListener('click', startTalent);
+      function restoreDeepLink() {
+        const agent = location.hash.slice(1);
+        if (Object.hasOwn(agentLabels, agent)) selectAgent(agent);
+        if (agent === 'planes' && document.getElementById('planes').hidden) {
+          selectAgent('herox'); showPlans('herox');
+        }
+      }
+      restoreDeepLink();
+      window.addEventListener('hashchange', () => {
+        if (location.hash === '#herox' && document.getElementById('herox').hidden) selectAgent('herox');
+        if (location.hash === '#talent' && document.getElementById('talent').hidden) selectAgent('talent');
+      });
 
       document.addEventListener('pointerdown', event => {
         if (demoShell.classList.contains('is-open') && !demoAction.contains(event.target)) closeDemo();
