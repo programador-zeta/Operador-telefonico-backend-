@@ -340,14 +340,14 @@
       .employee-card.available .catalog-button { background: var(--mint); color: var(--ink); border-color: var(--mint); }
       .agent-detail { padding-top: 60px; }
       .agent-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
-      .talent-panel { grid-template-columns:1fr auto; }
-      .talent-demo { grid-column:1/-1; border-top:1px solid var(--line); padding-top:22px; }
-      .talent-chat { display:grid; gap:10px; margin-bottom:16px; }
-      .talent-message { padding:12px 16px; border-radius:12px; background:var(--paper); color:var(--ink); max-width:82%; justify-self:start; }
-      .talent-message.user { background:var(--mint); justify-self:end; }
-      .talent-options { display:flex; flex-wrap:wrap; gap:8px; }
+      .sales-panel { grid-template-columns:1fr auto; }
+      .sales-demo { grid-column:1/-1; border-top:1px solid var(--line); padding-top:22px; }
+      .sales-chat { display:grid; gap:10px; margin-bottom:16px; }
+      .sales-message { padding:12px 16px; border-radius:12px; background:var(--paper); color:var(--ink); max-width:82%; justify-self:start; }
+      .sales-message.user { background:var(--mint); justify-self:end; }
+      .sales-options { display:flex; flex-wrap:wrap; gap:8px; }
       button.button { font:600 14px 'DM Sans',system-ui,sans-serif; cursor:pointer; }
-      .talent-plans { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .sales-plans { grid-template-columns:repeat(3,minmax(0,1fr)); }
       .plan-pilot { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:25px; }
       .plan-pilot .pricing-note { margin:0; }
       .contact-actions { display:grid; gap:12px; justify-items:start; }
@@ -355,8 +355,8 @@
       .contact-actions small { color:rgba(255,255,255,.65); }
       .contact-actions .button { justify-self:start; }
       @media(max-width: 650px) {
-        .catalog-grid, .talent-plans { grid-template-columns:1fr; }
-        .talent-panel { grid-template-columns:1fr; }
+        .catalog-grid, .sales-plans { grid-template-columns:1fr; }
+        .sales-panel { grid-template-columns:1fr; }
         .plan-pilot { align-items:flex-start; flex-direction:column; }
       }
     </style>
@@ -414,16 +414,16 @@
             <article class="employee-card available">
               <div class="employee-top"><span class="employee-code">Empleado digital 001</span><span class="status">Demo de voz</span></div>
               <h3>HeroX</h3>
-              <p>Recepción y oportunidades comerciales. Atiende llamadas, registra solicitudes, consulta disponibilidad y coordina citas.</p>
-              <div class="employee-status">Atención al cliente y ventas entrantes</div>
+              <p>Recepción telefónica. Atiende llamadas, responde preguntas autorizadas, registra solicitudes y coordina citas.</p>
+              <div class="employee-status">Atención y recepción por voz</div>
               <a class="button catalog-button" href="#herox" data-agent="herox">Saber más <span aria-hidden="true">↗</span></a>
             </article>
             <article class="employee-card">
               <div class="employee-top"><span class="employee-code">Empleado digital 002</span><span class="status-preview">Piloto en preparación</span></div>
-              <h3>Talent</h3>
-              <p>Reclutamiento operativo. Recibe postulaciones, recopila respuestas a preguntas de la vacante y prepara información para revisión humana.</p>
-              <div class="employee-status">Recursos humanos</div>
-              <a class="button light catalog-button" href="#talent" data-agent="talent">Saber más <span aria-hidden="true">↗</span></a>
+              <h3>SalesX</h3>
+              <p>Gestión comercial. Recibe prospectos por canales de texto, identifica sus necesidades, organiza oportunidades y prepara el seguimiento del equipo de ventas.</p>
+              <div class="employee-status">Ventas y seguimiento comercial</div>
+              <a class="button light catalog-button" href="#sales" data-agent="sales">Saber más <span aria-hidden="true">↗</span></a>
             </article>
           </div>
         </div>
@@ -432,8 +432,8 @@
         <div class="container product-grid">
           <div class="product-copy">
             <div class="section-label">Empleado digital 001</div>
-            <h2>Convierte llamadas en oportunidades.</h2>
-            <p>HeroX es nuestro empleado digital de recepción y atención comercial. Atiende llamadas, responde dudas con información autorizada, registra solicitudes, consulta disponibilidad y agenda citas o canaliza casos al equipo.</p>
+            <h2>Atiende cada llamada y coordina solicitudes.</h2>
+            <p>HeroX es nuestro empleado digital de recepción telefónica. Atiende llamadas, responde dudas con información autorizada, registra solicitudes, consulta disponibilidad y agenda citas o canaliza casos al equipo.</p>
             <div class="product-meta">
               <span><i></i> Atención telefónica</span>
               <span><i></i> Agenda y solicitudes</span>
@@ -493,36 +493,36 @@
         </div>
       </section>
 
-      <section id="talent" class="agent-detail" hidden>
+      <section id="sales" class="agent-detail" hidden>
         <div class="container product-grid">
           <div class="product-copy">
             <div class="section-label">Empleado digital 002 · Piloto en preparación</div>
-            <h2>Recibe postulaciones sin saturar a tu equipo.</h2>
-            <p>Talent conduce entrevistas iniciales estructuradas por vacante, recopila respuestas y prepara un resumen para que Recursos Humanos revise cada candidatura. La selección final corresponde al equipo humano.</p>
-            <div class="product-meta"><span><i></i> Postulación por WhatsApp (prevista)</span><span><i></i> Preguntas configurables</span><span><i></i> Revisión humana</span></div>
+            <h2>Convierte prospectos en oportunidades comerciales.</h2>
+            <p>SalesX es el gestor comercial digital de NODIC. Su piloto está diseñado para atender consultas entrantes, identificar necesidades y plazos, registrar oportunidades y preparar su seguimiento para un vendedor. No promete cerrar ventas ni realiza contactos sin autorización.</p>
+            <div class="product-meta"><span><i></i> WhatsApp y chat (previstos)</span><span><i></i> Calificación de prospectos</span><span><i></i> Seguimiento autorizado</span></div>
           </div>
-          <div class="work-card" aria-label="Ejemplo de un proceso de Talent">
-            <div class="work-head"><div class="work-id"><div class="avatar">TL</div><div><strong>Talent</strong><small>Reclutador digital</small></div></div><div class="status">Ejemplo</div></div>
-            <div class="work-line"><div><span>Solicitud</span><strong>Postulación a asesor de ventas</strong></div><b>Recibida</b></div>
-            <div class="work-line"><div><span>Entrevista</span><strong>Respuestas a preguntas del puesto</strong></div><b>Completa</b></div>
-            <div class="work-line"><div><span>Resultado</span><strong>Resumen de las respuestas</strong></div><b>Por revisar</b></div>
-            <div class="work-result"><p>Decisión a cargo de Recursos Humanos</p><strong>Revisión humana</strong></div>
+          <div class="work-card" aria-label="Ejemplo de un proceso de SalesX">
+            <div class="work-head"><div class="work-id"><div class="avatar">SX</div><div><strong>SalesX</strong><small>Gestor comercial digital</small></div></div><div class="status">Ejemplo</div></div>
+            <div class="work-line"><div><span>Solicitud</span><strong>Comercio solicita una cotización</strong></div><b>Recibida</b></div>
+            <div class="work-line"><div><span>Calificación</span><strong>Necesidad y plazo identificados</strong></div><b>Completa</b></div>
+            <div class="work-line"><div><span>Resultado</span><strong>Oportunidad registrada y lista para revisión</strong></div><b>Por revisar</b></div>
+            <div class="work-result"><p>Seguimiento a cargo del equipo comercial</p><strong>Revisión humana</strong></div>
           </div>
         </div>
         <div class="container">
-          <div class="demo-panel talent-panel">
+          <div class="demo-panel sales-panel">
             <div class="demo-copy">
               <div class="section-label">Demostración interactiva</div>
-              <h3>Experimenta una entrevista de ejemplo.</h3>
-              <p>Simulación guiada en esta página, no conectada a WhatsApp ni al backend. No se recopilan datos personales.</p>
+              <h3>Experimenta la atención a un prospecto.</h3>
+              <p>Simulación guiada de una consulta comercial con datos ficticios. No está conectada a WhatsApp, al backend ni a un CRM y no recopila datos personales.</p>
             </div>
-            <div class="demo-action"><button class="demo-launcher" id="talentStart" type="button" aria-controls="talentDemo" aria-expanded="false">Probar agente</button></div>
-            <div class="talent-demo" id="talentDemo" hidden>
-              <div class="talent-chat" id="talentChat" role="log" aria-live="polite"></div>
-              <div class="talent-options" id="talentOptions"></div>
+            <div class="demo-action"><button class="demo-launcher" id="salesStart" type="button" aria-controls="salesDemo" aria-expanded="false">Probar agente</button></div>
+            <div class="sales-demo" id="salesDemo" hidden>
+              <div class="sales-chat" id="salesChat" role="log" aria-live="polite"></div>
+              <div class="sales-options" id="salesOptions"></div>
             </div>
           </div>
-          <div class="agent-actions"><a class="button" href="#planes" data-plans="talent">Contratar agente <span aria-hidden="true">↗</span></a><a class="button light" href="#agentes">Volver al catálogo</a></div>
+          <div class="agent-actions"><a class="button" href="#planes" data-plans="sales">Contratar agente <span aria-hidden="true">↗</span></a><a class="button light" href="#agentes">Volver al catálogo</a></div>
         </div>
       </section>
       <section class="pricing" id="planes" hidden>
@@ -554,12 +554,12 @@
             </article>
           </div>
           <div id="heroPilot" class="plan-pilot"><p class="pricing-note">Piloto: $1,490 + IVA · 14 días · 100 minutos. Implementación y conexiones especiales se cotizan según alcance. Precios y disponibilidad se confirman con NODIC antes de contratar.</p><a class="button light" href="#contacto" data-select-agent="herox" data-plan="Piloto 14 días">Solicitar piloto</a></div>
-          <div class="pricing-grid talent-plans" id="talentPlans" hidden>
-            <article class="plan"><div class="plan-label">Validación controlada</div><h3>Piloto</h3><div class="price">$499<small>MXN + IVA · precio propuesto</small></div><ul><li>15 días de piloto</li><li>1 vacante de prueba</li><li>Alcance y volumen por confirmar</li><li>Revisión humana de postulaciones</li></ul><a class="button light" href="#contacto" data-select-agent="talent" data-plan="Piloto">Solicitar piloto</a></article>
-            <article class="plan featured"><div class="plan-label">Reclutamiento recurrente</div><h3>Esencial</h3><div class="price">$999<small>MXN + IVA / mes · precio propuesto</small></div><ul><li>Hasta 100 postulaciones al mes (propuesto)</li><li>Preguntas por vacante</li><li>Consulta de respuestas</li><li>Alcance sujeto a disponibilidad</li></ul><a class="button" href="#contacto" data-select-agent="talent" data-plan="Esencial">Elegir Esencial</a></article>
-            <article class="plan"><div class="plan-label">Mayor volumen</div><h3>Profesional</h3><div class="price">$1,999<small>MXN + IVA / mes · precio propuesto</small></div><ul><li>Hasta 300 postulaciones al mes (propuesto)</li><li>Varias vacantes</li><li>Reportes para RH</li><li>Implementación por validar</li></ul><a class="button light" href="#contacto" data-select-agent="talent" data-plan="Profesional">Elegir Profesional</a></article>
+          <div class="pricing-grid sales-plans" id="salesPlans" hidden>
+            <article class="plan"><div class="plan-label">Validación controlada</div><h3>Piloto</h3><div class="price">$499<small>MXN + IVA · precio propuesto</small></div><ul><li>15 días de piloto</li><li>1 flujo comercial</li><li>Hasta 20 prospectos completados (propuesto)</li><li>Entrega al equipo comercial</li></ul><a class="button light" href="#contacto" data-select-agent="sales" data-plan="Piloto">Solicitar piloto</a></article>
+            <article class="plan featured"><div class="plan-label">Gestión comercial recurrente</div><h3>Esencial</h3><div class="price">$1,490<small>MXN + IVA / mes · precio propuesto</small></div><ul><li>Hasta 100 prospectos completados al mes (propuesto)</li><li>Preguntas de calificación configurables</li><li>Registro de oportunidades</li><li>Seguimiento sujeto a autorización y alcance</li></ul><a class="button" href="#contacto" data-select-agent="sales" data-plan="Esencial">Elegir Esencial</a></article>
+            <article class="plan"><div class="plan-label">Mayor volumen</div><h3>Profesional</h3><div class="price">$2,990<small>MXN + IVA / mes · precio propuesto</small></div><ul><li>Hasta 300 prospectos completados al mes (propuesto)</li><li>Varios flujos comerciales</li><li>Reportes de oportunidades y seguimiento</li><li>Implementación e integraciones por validar</li></ul><a class="button light" href="#contacto" data-select-agent="sales" data-plan="Profesional">Elegir Profesional</a></article>
           </div>
-          <p class="pricing-note" id="talentNote" hidden>Talent está en preparación. Estos planes son propuestas para validar demanda; no constituyen una oferta definitiva ni implican cobro o activación automática.</p>
+          <p class="pricing-note" id="salesNote" hidden>SalesX está en preparación. Los límites y precios son propuestas; se confirmarán los cargos de mensajería, integraciones y alcance antes de cualquier contratación. No hay cobro ni activación automática.</p>
         </div>
       </section>
 
@@ -615,13 +615,13 @@
         <div class="container">
           <div class="section-intro">
             <div><div class="section-label">Dónde genera valor</div><h2>Trabajo concreto, en operaciones reales.</h2></div>
-            <p>Nuestros empleados están diseñados para tareas medibles: desde una cita u oportunidad comercial hasta la recepción de postulaciones.</p>
+            <p>Nuestros empleados están diseñados para tareas medibles: desde la atención de una llamada hasta la gestión de una oportunidad comercial.</p>
           </div>
           <div class="fit-list">
             <article class="fit-row"><span>01</span><h3>Bienes raíces</h3><p>Califica prospectos, responde disponibilidad y agenda visitas con asesores.</p></article>
             <article class="fit-row"><span>02</span><h3>Seguridad y mantenimiento</h3><p>Clasifica cotizaciones, solicitudes de servicio e incidencias antes de escalarlas.</p></article>
             <article class="fit-row"><span>03</span><h3>Servicios de salud</h3><p>Atiende dudas administrativas y organiza citas sin emitir diagnósticos.</p></article>
-            <article class="fit-row"><span>04</span><h3>Comercio y operaciones multisede</h3><p>Organiza solicitudes, agendas y procesos de reclutamiento operativo por sucursal.</p></article>
+            <article class="fit-row"><span>04</span><h3>Comercio y operaciones multisede</h3><p>Organiza solicitudes, agendas y oportunidades comerciales por sucursal.</p></article>
           </div>
         </div>
       </section>
@@ -754,12 +754,12 @@
 
       demoClose.addEventListener('click', () => closeDemo({ restoreFocus: true }));
 
-      const agentLabels = { herox: 'HeroX', talent: 'Talent' };
+      const agentLabels = { herox: 'HeroX', sales: 'SalesX' };
       const selectAgent = (agent) => {
         if (!Object.hasOwn(agentLabels, agent)) return;
         if (agent !== 'herox') closeDemo();
         document.getElementById('herox').hidden = agent !== 'herox';
-        document.getElementById('talent').hidden = agent !== 'talent';
+        document.getElementById('sales').hidden = agent !== 'sales';
         document.getElementById('planes').hidden = true;
       };
       document.querySelectorAll('[data-agent]').forEach(link => link.addEventListener('click', () => selectAgent(link.dataset.agent)));
@@ -768,8 +768,8 @@
         closeDemo();
         document.getElementById('heroPlans').hidden = agent !== 'herox';
         document.getElementById('heroPilot').hidden = agent !== 'herox';
-        document.getElementById('talentPlans').hidden = agent !== 'talent';
-        document.getElementById('talentNote').hidden = agent !== 'talent';
+        document.getElementById('salesPlans').hidden = agent !== 'sales';
+        document.getElementById('salesNote').hidden = agent !== 'sales';
         document.getElementById('planTitle').textContent = 'Planes de ' + agentLabels[agent];
         document.getElementById('planes').hidden = false;
       };
@@ -781,54 +781,55 @@
         const msg = 'Hola NODIC AI. Me interesa solicitar información para contratar ' + name + ', plan ' + plan + '. ¿Podemos revisar el alcance y disponibilidad para mi empresa?';
         document.getElementById('commercialContact').href = 'https://wa.me/525565211407?text=' + encodeURIComponent(msg);
       }));
-      const talentStart = document.getElementById('talentStart');
-      const talentDemo = document.getElementById('talentDemo');
-      const talentChat = document.getElementById('talentChat');
-      const talentOptions = document.getElementById('talentOptions');
+      const salesStart = document.getElementById('salesStart');
+      const salesDemo = document.getElementById('salesDemo');
+      const salesChat = document.getElementById('salesChat');
+      const salesOptions = document.getElementById('salesOptions');
       const scenario = [
-        { question: 'Hola. Soy Talent, el reclutador de una empresa ficticia. ¿Te interesa la vacante de asesor de ventas?', options: ['Sí, me interesa', 'Quiero conocer otra vacante'] },
-        { question: '¿Tienes experiencia en ventas o atención al cliente?', options: ['Sí, dos años', 'No, estoy comenzando'] },
-        { question: '¿Puedes trabajar turnos rotativos?', options: ['Sí', 'Necesito revisar los horarios'] }
+        { question: 'Hola, soy SalesX de una empresa ficticia de soluciones energéticas. ¿Qué te interesa?', options: ['Cotizar paneles solares', 'Solicitar respaldo eléctrico', 'Conocer opciones de mantenimiento'] },
+        { question: '¿Para qué tipo de instalación necesitas la solución?', options: ['Hogar', 'Comercio', 'Instalación industrial'] },
+        { question: '¿En qué plazo te gustaría comenzar?', options: ['Este mes', 'En los próximos 3 meses', 'Estoy comparando opciones'] },
+        { question: '¿Quieres que un asesor dé seguimiento a tu solicitud de ejemplo?', options: ['Sí, autorizo el seguimiento de ejemplo', 'No, solo quiero información'] }
       ];
-      function addTalentMessage(text, user = false) {
+      function addSalesMessage(text, user = false) {
         const message = document.createElement('div');
-        message.className = 'talent-message' + (user ? ' user' : '');
+        message.className = 'sales-message' + (user ? ' user' : '');
         message.textContent = text;
-        talentChat.appendChild(message);
+        salesChat.appendChild(message);
       }
-      function talentStep(i, answers = []) {
-        talentOptions.replaceChildren();
+      function salesStep(i, answers = []) {
+        salesOptions.replaceChildren();
         if (i === scenario.length) {
-          addTalentMessage('Simulación completada. Resumen de ejemplo: experiencia — ' + answers[1] + '; disponibilidad — ' + answers[2] + '. Un reclutador humano revisaría estas respuestas.');
+          const consent = answers[3] === scenario[3].options[0];
+          const result = consent
+            ? 'Seguimiento solicitado: el equipo comercial revisaría la oportunidad.'
+            : 'Solo información: no se programaría contacto.';
+          addSalesMessage('Simulación completada. Oportunidad de ejemplo: ' + answers[0] + ' · ' + answers[1] + ' · ' + answers[2] + '. ' + result + ' No se guardaron datos ni se enviaron mensajes.');
           const reset = document.createElement('button');
           reset.type = 'button'; reset.className = 'button light'; reset.textContent = 'Repetir prueba';
-          reset.onclick = startTalent; talentOptions.appendChild(reset);
+          reset.onclick = startSales; salesOptions.appendChild(reset);
           const next = document.createElement('a');
           next.className = 'button'; next.href = '#planes'; next.textContent = 'Contratar agente';
-          next.onclick = () => showPlans('talent'); talentOptions.appendChild(next); return;
+          next.onclick = () => showPlans('sales'); salesOptions.appendChild(next); return;
         }
-        addTalentMessage(scenario[i].question);
+        addSalesMessage(scenario[i].question);
         scenario[i].options.forEach(option => {
           const button = document.createElement('button');
           button.type = 'button'; button.className = 'button light'; button.textContent = option;
           button.onclick = () => {
-            addTalentMessage(option, true);
-            if (i === 0 && option === 'Quiero conocer otra vacante') {
-              addTalentMessage('En esta demostración solo existe una vacante ficticia. Puedes repetir la prueba sin enviar datos.');
-              talentOptions.replaceChildren();
-              const reset = document.createElement('button'); reset.type = 'button'; reset.className = 'button light'; reset.textContent = 'Repetir prueba'; reset.onclick = startTalent; talentOptions.appendChild(reset);
-            } else talentStep(i + 1, [...answers, option]);
+            addSalesMessage(option, true);
+            salesStep(i + 1, [...answers, option]);
           };
-          talentOptions.appendChild(button);
+          salesOptions.appendChild(button);
         });
       }
-      function startTalent() {
-        talentDemo.hidden = false;
-        talentStart.setAttribute('aria-expanded','true');
-        talentChat.replaceChildren();
-        talentStep(0);
+      function startSales() {
+        salesDemo.hidden = false;
+        salesStart.setAttribute('aria-expanded','true');
+        salesChat.replaceChildren();
+        salesStep(0);
       }
-      talentStart.addEventListener('click', startTalent);
+      salesStart.addEventListener('click', startSales);
       function restoreDeepLink() {
         const agent = location.hash.slice(1);
         if (Object.hasOwn(agentLabels, agent)) selectAgent(agent);
@@ -839,7 +840,7 @@
       restoreDeepLink();
       window.addEventListener('hashchange', () => {
         if (location.hash === '#herox' && document.getElementById('herox').hidden) selectAgent('herox');
-        if (location.hash === '#talent' && document.getElementById('talent').hidden) selectAgent('talent');
+        if (location.hash === '#sales' && document.getElementById('sales').hidden) selectAgent('sales');
       });
 
       document.addEventListener('pointerdown', event => {
