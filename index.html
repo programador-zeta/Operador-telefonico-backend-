@@ -383,12 +383,14 @@
       .employee-card .employee-identity h3 { margin:0 0 5px; line-height:1.15; }
       .employee-role { display:block; color:var(--teal); font:600 13px/1.4 'DM Sans',system-ui,sans-serif; }
       .employee-card.available .employee-role { color:var(--mint); }
-      .employee-card.available .employee-identity .mascot { background-color:#e8f2ef; border-radius:22px; }
+      .employee-card.available .employee-identity .mascot { background-color:transparent; filter:drop-shadow(0 0 1.2px rgba(194,227,219,.65)); }
       .catalog-grid .employee-card { min-height:354px; }
       .roadmap-card .employee-identity { min-height:110px; margin:16px 0 14px; }
       .roadmap-card .mascot { width:108px; height:108px; }
       .avatar.avatar-mascot { width:56px; height:56px; background:var(--paper); border-radius:15px; }
       .avatar-mascot .mascot { width:50px; height:50px; }
+      .avatar.avatar-mascot.avatar-herox { background:transparent; }
+      .avatar-herox .mascot { filter:drop-shadow(0 0 1px rgba(194,227,219,.65)); }
       @media (max-width: 650px) {
         .catalog-grid .employee-card { min-height:0; padding:22px; }
         .employee-top { gap:10px; }
@@ -510,7 +512,7 @@
           </div>
           <div class="work-card" aria-label="Ejemplo del trabajo realizado por HeroX">
             <div class="work-head">
-              <div class="work-id"><div class="avatar avatar-mascot" aria-hidden="true"><span class="mascot mascot-herox"></span></div><div><strong>HeroX</strong><small>Operador telefónico digital</small></div></div>
+              <div class="work-id"><div class="avatar avatar-mascot avatar-herox" aria-hidden="true"><span class="mascot mascot-herox"></span></div><div><strong>HeroX</strong><small>Operador telefónico digital</small></div></div>
               <div class="status">Ejemplo</div>
             </div>
             <div class="work-line"><div><span>Solicitud</span><strong>Prospecto solicita una visita</strong></div><b>Recibida</b></div>
